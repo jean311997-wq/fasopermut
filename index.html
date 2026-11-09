@@ -1448,7 +1448,7 @@ button:active,.btn-p:active,.btn-s:active,.btn-deb:active,.btn-submit:active,a.w
  <div class="ct-row">Numéro 1 : <span class="ct-masked">XX XX XX XX</span></div>
  <div class="ct-row">Numéro 2 : <span class="ct-masked">XX XX XX XX</span></div>
  </div>
- <button class="btn-deb" onclick="pay('ZONGO Moussa')">Débloquer le contact — GRATUIT pendant 1 semaine</button>
+ <button class="btn-deb" onclick="pay('ZONGO Moussa')">Débloquer le contact — GRATUIT</button>
  </div>
  </div>
 
@@ -1476,7 +1476,7 @@ button:active,.btn-p:active,.btn-s:active,.btn-deb:active,.btn-submit:active,a.w
  <div class="ann-contacts">
  <div class="ct-row">Numéro 1 : <span class="ct-masked">XX XX XX XX</span></div>
  </div>
- <button class="btn-deb" onclick="pay('KABORE Adjara')">Débloquer le contact — GRATUIT pendant 1 semaine</button>
+ <button class="btn-deb" onclick="pay('KABORE Adjara')">Débloquer le contact — GRATUIT</button>
  </div>
  </div>
 
@@ -1504,7 +1504,7 @@ button:active,.btn-p:active,.btn-s:active,.btn-deb:active,.btn-submit:active,a.w
  <div class="ann-contacts">
  <div class="ct-row">Numéro 1 : <span class="ct-masked">XX XX XX XX</span></div>
  </div>
- <button class="btn-deb" onclick="pay('OUEDRAOGO Salif')">Débloquer le contact — GRATUIT pendant 1 semaine</button>
+ <button class="btn-deb" onclick="pay('OUEDRAOGO Salif')">Débloquer le contact — GRATUIT</button>
  </div>
  </div>
 
@@ -1532,7 +1532,7 @@ button:active,.btn-p:active,.btn-s:active,.btn-deb:active,.btn-submit:active,a.w
  <div class="ann-contacts">
  <div class="ct-row">Numéro 1 : <span class="ct-masked">XX XX XX XX</span></div>
  </div>
- <button class="btn-deb" onclick="pay('KANTAGBA Emmanuel')">Débloquer le contact — GRATUIT pendant 1 semaine</button>
+ <button class="btn-deb" onclick="pay('KANTAGBA Emmanuel')">Débloquer le contact — GRATUIT</button>
  </div>
  </div>
 
@@ -1560,7 +1560,7 @@ button:active,.btn-p:active,.btn-s:active,.btn-deb:active,.btn-submit:active,a.w
  <div class="ann-contacts">
  <div class="ct-row">Numéro 1 : <span class="ct-masked">XX XX XX XX</span></div>
  </div>
- <button class="btn-deb" onclick="pay('SOME Raïssa')">Débloquer le contact — GRATUIT pendant 1 semaine</button>
+ <button class="btn-deb" onclick="pay('SOME Raïssa')">Débloquer le contact — GRATUIT</button>
  </div>
  </div>
 
@@ -2799,8 +2799,11 @@ var currentPayAnnId = null, currentPayNom = null;
 
 var FREE_START = new Date('2026-04-21T00:00:00');
 var FREE_END   = new Date('2026-11-01T00:00:00');
+// Contacts gratuits sans date de fin. Pour réactiver le paiement un jour : mettre false.
+var CONTACTS_GRATUITS = true;
 
 function isFreeperiod() {
+  if (CONTACTS_GRATUITS) return true;
   var now = new Date();
   return now >= FREE_START && now < FREE_END;
 }
@@ -3503,18 +3506,10 @@ function addAnnToS3(a) {
     +   '<div class="ann-dest"><span class="lbl">Destination désirée</span>'+escH(destStr)+'</div>'
     +   '<div class="ann-contacts">';
 
-  if (freeMode) {
-    html += '<div class="ct-row"><b style="color:var(--vert2)">'+escH(a.tel)+'</b></div>';
-  } else {
-    html += '<div class="ct-row">Numéro 1 : <span class="ct-masked">XX XX XX XX</span></div>';
-  }
+  html += '<div class="ct-row">Numéro 1 : <span class="ct-masked">XX XX XX XX</span></div>';
 
   html += '</div>';
-  if (!freeMode) {
-    html += '<button class="btn-deb" onclick="pay(\''+escH(a.nom)+'\')">Débloquer le contact — GRATUIT pendant 1 semaine</button>';
-  } else {
-    html += '<div style="background:var(--vert3);border-radius:8px;padding:8px 12px;font-size:12px;color:var(--vert);margin-top:8px">Contact visible gratuitement (période de gratuité)</div>';
-  }
+  html += '<button class="btn-deb" onclick="pay(\''+escH(a.nom)+'\')">Débloquer le contact'+(freeMode ? ' — GRATUIT' : '')+'</button>';
   // Ligne engagement (vues + bouton partager) — UNIQUEMENT pour le propriétaire de l'annonce
   var isMyAnn = isLoggedIn && currentUserData && a.tel === currentUserData.tel;
   if (isMyAnn) {
@@ -5990,7 +5985,7 @@ async function renderAdminPanel() {
 
   // Countdown fin période gratuite
   var days = Math.ceil((FREE_END.getTime() - now) / (1000*60*60*24));
-  document.getElementById('adm-kpi-countdown').textContent = days > 0 ? 'Gratuit J-' + days : 'Payant actif';
+  document.getElementById('adm-kpi-countdown').textContent = CONTACTS_GRATUITS ? 'Contacts gratuits' : (days > 0 ? 'Gratuit J-' + days : 'Payant actif');
 
   // Dernière actualisation
   document.getElementById('adm-last-refresh').textContent = new Date().toLocaleTimeString('fr-FR');
@@ -6192,7 +6187,8 @@ function adminRenderAlerts(users, annonces) {
   var now = Date.now();
   // 1. Fin période gratuite
   var daysLeft = Math.ceil((FREE_END.getTime() - now) / (1000*60*60*24));
-  if (daysLeft > 0) alerts.push({ type:'info', icon:'', msg:'Période gratuite : fin dans '+daysLeft+' jour(s) (28 avril 2026)' });
+  if (CONTACTS_GRATUITS) alerts.push({ type:'ok', icon:'', msg:'Contacts gratuits pour tous (aucune date de fin)' });
+  else if (daysLeft > 0) alerts.push({ type:'info', icon:'', msg:'Période gratuite : fin dans '+daysLeft+' jour(s)' });
   else alerts.push({ type:'ok', icon:'', msg:'Période payante active (1 000 FCFA / an)' });
 
   // 2. Users avec +3 annonces
