@@ -63,16 +63,17 @@
       ]
     }
   ],
-  "rewrites": [
+  "redirects": [
     {
-      "source": "/:path*",
+      "source": "/:path((?!webinaire/).*)",
       "has": [
         {
           "type": "host",
           "value": "recap-webinaire-ia.vercel.app"
         }
       ],
-      "destination": "/webinaire/index.html"
+      "destination": "/webinaire/",
+      "permanent": false
     }
   ]
 }
