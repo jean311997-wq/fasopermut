@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Récapitulatif du webinaire</title>
+<meta name="description" content="Vous avez manqué le webinaire Consultant-formateur / Ingénierie de la formation ? Voici l'essentiel : concevoir des modules de formation à l'aide de l'intelligence artificielle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: confiant, direct, pédagogique ; on s'adresse au vouvoiement aux consultants-formateurs et aux ingénieurs de la formation.
+   IDEA: le cahier de rattrapage du webinaire, qu'on feuillette sur son téléphone et qu'on coche au fur et à mesure.
+   PICTURE: le téléphone qui sonne (l'appel du cabinet), puis l'avant/après, l'escalier en 7 marches et la liste à cocher.
+   COLOUR and TYPE: glace #dff1f7, encre #06222e, rose vif #ff2e7e, repris du support ; Space Grotesk titres, Inter texte.
+   LAYOUT: une colonne lisible sur téléphone, bandes pleine largeur alternées, navigation fixe en haut avec barre de progression. */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--soft:light-dark(#c4e3ee,#0d3242);--card:light-dark(#ffffff,#0b2d3c);--mute:light-dark(#3d5c69,#9cc3d1);--line:light-dark(#06222e1f,#dff1f726);--hot:#ff2e7e;--deep:#06222e;--ice:#dff1f7;--wa:#1fa855}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:700;line-height:1.06;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(38px,6vw,68px)}
+h2{font-size:clamp(30px,4.2vw,48px)}
+h3{font-size:clamp(18px,1.8vw,22px);line-height:1.22}
+p{margin:0}
+a{color:inherit}
+.tag{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--hot);margin-bottom:14px}
+.tag::before{content:"";width:18px;height:3px;border-radius:2px;background:currentColor}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:60ch;margin-top:16px}
+.band{padding:clamp(60px,8vw,104px) max(5vw,18px)}
+.wrap{max-width:1120px;margin:0 auto;display:grid;gap:clamp(24px,3vw,40px)}
+.band.dark{background:var(--deep);color:var(--ice);--ink:#dff1f7;--mute:#9cc3d1;--card:#0b2d3c;--soft:#0d3242;--line:#dff1f726}
+.band.pink{background:var(--hot);color:#fff;--mute:#ffe3ee}
+.card{background:var(--card);border-radius:20px;padding:24px;box-shadow:0 14px 40px #06222e1a}
+button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,.chk input:focus-visible+.box{outline:3px solid var(--hot);outline-offset:2px}
+.band.pink :focus-visible{outline-color:#fff}
+.nowrap{white-space:nowrap}
+/* navigation fixe */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transform:translateY(-100%);transition:transform .35s ease}
+.top.show{transform:none}
+.prog{height:3px;background:var(--hot);width:0;transition:width .15s}
+.links{display:flex;gap:4px;overflow-x:auto;padding:7px max(4vw,12px);scrollbar-width:none;max-width:1180px;margin:0 auto}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none;text-decoration:none;font:600 14px Inter,sans-serif;padding:0 14px;min-height:40px;display:flex;align-items:center;border-radius:999px;color:var(--mute);transition:background .2s,color .2s}
+.links a.cur{background:var(--hot);color:#fff}
+/* boutons */
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:999px;font:700 17px/1.2 "Space Grotesk",sans-serif;text-decoration:none;border:0;cursor:pointer;text-align:center;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--hot);color:#fff;box-shadow:0 12px 30px #ff2e7e44}
+.btn.v{background:var(--deep);color:var(--ice)}
+.band.dark .btn.v,.band.pink .btn.v{background:#fff;color:var(--deep);box-shadow:0 12px 30px #0002}
+.btn.w{background:var(--wa);color:#fff;box-shadow:0 12px 30px #1fa85533}
+.btn.o{background:transparent;border:2px solid currentColor}
+.btn svg{flex:none}
+.waico{flex:none;width:44px;height:44px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px #1fa85544;transition:transform .2s}
+.waico:hover{transform:scale(1.08)}
+/* silhouette */
+.man{display:grid;place-items:center;border-radius:50%;background:linear-gradient(160deg,#ff5c9c,var(--hot));overflow:hidden}
+.man svg{width:100%;height:100%;display:block}
+/* accueil */
+.hero{min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:70vmax;height:70vmax;right:-25vmax;top:-20vmax;border-radius:50%;background:radial-gradient(closest-side,#ff2e7e26,transparent);pointer-events:none}
+.hero .wrap{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center;position:relative;width:100%}
+.who{display:flex;gap:14px;align-items:center;margin-top:26px;padding:12px 14px 12px 12px;background:var(--card);border-radius:999px;width:fit-content;max-width:100%;box-shadow:0 10px 30px #06222e14}
+.who .man{flex:none;width:54px;height:54px}
+.who p{font-size:14.5px;line-height:1.35;color:var(--mute)}
+.who b{display:block;color:var(--ink);font-size:16px;letter-spacing:.01em}
+.phone{width:min(300px,76vw);margin:auto;background:#031820;border-radius:42px;padding:14px;box-shadow:0 30px 60px #0007,0 0 0 2px #1d4a5c inset;transform:rotate(3deg)}
+.screen{background:linear-gradient(160deg,#0d3a4c,#06222e);border-radius:30px;padding:26px 14px 22px;color:#dff1f7;display:flex;flex-direction:column;gap:12px;min-height:370px}
+.clock{font:700 56px "Space Grotesk",sans-serif;text-align:center;line-height:1}
+.clock small{display:block;font:500 14px Inter,sans-serif;color:#9cc3d1;margin-top:6px}
+.notif{background:#ffffff17;border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.45}
+.notif strong{display:block;font-size:13px;color:#9cc3d1;font-weight:600;margin-bottom:2px}
+.ring{animation:ring 1.6s ease-in-out infinite;transform-origin:50% 0}
+@keyframes ring{0%,60%,100%{transform:none}65%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}85%{transform:rotate(-2deg)}}
+/* 30 secondes */
+.flips{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.flip{position:relative;border:0;padding:0;background:none;cursor:pointer;text-align:left;min-height:290px;perspective:1200px}
+.face{position:absolute;inset:0;border-radius:22px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.face.b{transform:rotateY(180deg)}
+.flip.on .face.f{transform:rotateY(-180deg)}.flip.on .face.b{transform:none}
+.flip.no .face{background:transparent;border:2px dashed #dff1f766}
+.flip.no .face.b{background:var(--card);border-style:solid}
+.flip.yes .face{background:var(--hot);color:#fff;box-shadow:0 20px 50px #ff2e7e40}
+.flip.yes .face.b{background:var(--card);color:inherit;border:3px solid var(--hot)}
+.time{font:700 clamp(36px,4.6vw,54px)/1 "Space Grotesk",sans-serif}
+.hint{font-size:14px;font-weight:600;opacity:.8;display:flex;align-items:center;gap:6px}
+.face ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:16px}
+.quote{font:500 clamp(22px,2.8vw,32px)/1.25 "Space Grotesk",sans-serif;max-width:32ch;text-wrap:balance;padding-left:20px;border-left:4px solid var(--hot)}
+/* points clés */
+.acc{display:grid;gap:12px}
+.item{background:var(--card);border-radius:20px;box-shadow:0 10px 30px #06222e12;overflow:hidden;transition:box-shadow .3s}
+.item.open{box-shadow:0 18px 44px #06222e22}
+.item>button{width:100%;display:flex;gap:16px;align-items:center;padding:18px 20px;border:0;background:none;cursor:pointer;text-align:left;min-height:68px}
+.num{flex:none;width:42px;height:42px;border-radius:13px;background:var(--soft);display:grid;place-items:center;font:700 18px "Space Grotesk",sans-serif;color:var(--hot);transition:background .3s,color .3s}
+.item>button h3{flex:1}
+.chev{flex:none;transition:transform .3s}
+.item.open .chev{transform:rotate(45deg)}
+.item.open .num{background:var(--hot);color:#fff}
+.body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.item.open .body{grid-template-rows:1fr}
+.body>div{overflow:hidden}
+.in{padding:0 22px 24px 78px;display:grid;gap:12px}
+.strong{font:600 19px/1.4 "Space Grotesk",sans-serif}
+.ex{background:var(--soft);border-radius:14px;padding:14px 16px;font-size:16px}
+.ex b{color:var(--hot)}
+/* compétences */
+.stair{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end}
+.st{border:0;cursor:pointer;background:var(--card);color:var(--ink);border-radius:16px;padding:12px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;font:600 14px/1.25 Inter,sans-serif;transition:background .25s,color .25s,transform .25s}
+.st:hover{transform:translateY(-3px)}
+.st span{font:700 32px/1 "Space Grotesk",sans-serif;color:var(--hot)}
+.st[aria-selected=true]{background:var(--hot);color:#fff;box-shadow:0 14px 34px #ff2e7e44}.st[aria-selected=true] span{color:#fff}
+.panel{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+.panel .card h3{margin-bottom:10px}
+.panel .card p{color:var(--mute)}
+.ia{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:14px;font-weight:600;color:var(--ink);background:var(--soft);border-radius:999px;padding:6px 12px}
+.ia::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--hot)}
+.gets{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.gets li{display:flex;gap:10px;align-items:flex-start}
+.gets li::before,.tick{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--hot) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.pnav{display:flex;gap:10px;justify-content:space-between;align-items:center}
+.pnav button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid currentColor;background:none;cursor:pointer;font-weight:600}
+.pnav button:disabled{opacity:.3;cursor:default}
+.qcount{font-weight:600;color:var(--mute);font-size:15px;font-variant-numeric:tabular-nums}
+/* livrables */
+.lv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chk{position:relative;display:flex;gap:14px;align-items:flex-start;background:var(--card);border-radius:18px;padding:18px 20px;cursor:pointer;min-height:68px;box-shadow:0 8px 24px #06222e0f;transition:box-shadow .25s}
+.chk:has(input:checked){box-shadow:0 0 0 2px var(--hot),0 12px 30px #ff2e7e22}
+.chk.full{grid-column:1/-1}
+.chk input{position:absolute;opacity:0;width:1px;height:1px}
+.box{flex:none;width:28px;height:28px;border-radius:9px;border:2px solid var(--hot);display:grid;place-items:center;transition:background .2s}
+.chk input:checked+.box{background:var(--hot)}
+.chk input:checked+.box::after{content:"";width:14px;height:8px;border:3px solid #fff;border-top:0;border-right:0;transform:translateY(-2px) rotate(-45deg)}
+.chk b{display:block;font:700 17px/1.3 "Space Grotesk",sans-serif}
+.chk small{display:block;color:var(--mute);font-size:15px;margin-top:4px;line-height:1.45}
+.chk small a{color:var(--hot);font-weight:600}
+.meter{display:flex;gap:12px;align-items:center;font-weight:600}
+.meter .tr{flex:1;height:10px;border-radius:999px;background:var(--soft);overflow:hidden}
+.meter .tr i{display:block;height:100%;width:0;background:var(--hot);border-radius:999px;transition:width .4s}
+/* formateur */
+.trainer{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center}
+.trainer .man{width:clamp(130px,20vw,200px);aspect-ratio:1;box-shadow:0 0 0 10px #ff2e7e2e,0 0 0 22px #ff2e7e12}
+.trainer h2{letter-spacing:.01em}
+.contact{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.num-wa{font:700 20px "Space Grotesk",sans-serif;white-space:nowrap;text-decoration:none}
+/* quiz */
+.quiz{display:grid;gap:18px;max-width:760px}
+.opts{display:grid;gap:10px}
+.opt{display:block;width:100%;text-align:left;min-height:58px;padding:14px 20px;border-radius:16px;border:2px solid transparent;background:#fff;color:var(--deep);cursor:pointer;font-weight:600;font-size:16px;box-shadow:0 8px 22px #0000001a;transition:border-color .2s,transform .2s}
+.opt:hover{border-color:var(--deep);transform:translateX(4px)}
+.res{border-radius:22px;padding:26px;background:#fff;color:var(--deep);display:grid;gap:12px;box-shadow:0 20px 50px #0002}
+.res .lvl{font:700 28px/1.15 "Space Grotesk",sans-serif;color:var(--hot)}
+.dots{display:flex;gap:6px}.dots i{width:30px;height:6px;border-radius:3px;background:#ffffff55}.dots i.on{background:#fff}
+.again{background:none;border:0;text-decoration:underline;cursor:pointer;font-weight:600;justify-self:start;min-height:44px;padding:0;color:var(--deep)}
+.final{display:grid;gap:18px;margin-top:24px;padding-top:40px;border-top:1px solid #ffffff4d}
+.ctas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ctas .btn{width:100%;min-height:64px}
+.prq{font-size:16px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.prq a{font-weight:700}
+footer{padding:30px max(5vw,18px) 44px;text-align:center;font-size:14px;color:var(--mute)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in-view{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.ring,.form.open{animation:none}.face,.body,.chev,.btn,.st,.opt{transition:none}html{scroll-behavior:auto}}
+@media(max-width:900px){
+  .hero .wrap,.panel,.trainer{grid-template-columns:minmax(0,1fr)}
+  .hero{min-height:auto;padding-top:52px}
+  .phone{width:min(260px,70vw)}.screen{min-height:310px}
+  .stair{gap:5px}.st{padding:10px 4px;align-items:center;justify-content:flex-end}.st b{display:none}.st span{font-size:24px}
+  .ctas{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+  body{font-size:16px}
+  .flips,.lv{grid-template-columns:minmax(0,1fr)}
+  .flip{min-height:250px}
+  .in{padding:0 18px 20px}
+  .btns .btn{width:100%}
+  .who{border-radius:22px}
+  .tel{grid-template-columns:minmax(0,1fr)}
+}
+/* bandeau webinaire */
+.badge{display:inline-flex;align-items:stretch;margin-bottom:22px;border-radius:16px;overflow:hidden;background:var(--card);box-shadow:0 0 0 2px var(--hot),0 16px 40px #ff2e7e33;font-family:"Space Grotesk",sans-serif;font-weight:700;max-width:100%}
+.badge .live{flex:none;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 #ffffffaa;animation:live 1.8s infinite}
+.badge .bk{flex:none;background:var(--hot);color:#fff;padding:12px 16px;font-size:clamp(14px,1.6vw,18px);display:flex;align-items:center;gap:10px}
+.badge .bt{display:flex;align-items:center;padding:12px 18px;font-size:clamp(17px,2vw,22px);line-height:1.2;color:var(--ink)}
+.badge .bt i{font-style:normal;color:var(--hot)}
+.badge.on-dark{background:#0b2d3c}
+@keyframes live{70%{box-shadow:0 0 0 10px #ffffff00}100%{box-shadow:0 0 0 0 #ffffff00}}
+/* phrase clé */
+.key{color:var(--hot);font-weight:700;background:linear-gradient(var(--hot),var(--hot)) 0 100%/0 3px no-repeat;padding-bottom:2px;animation:under 1.2s .6s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes under{to{background-size:100% 3px}}
+.lead .key{color:light-dark(#e0005f,#ff5c9c)}
+/* éléments animés de l'accueil */
+.phwrap{position:relative;display:grid;place-items:center;padding:20px 0}
+.spark{position:absolute;border-radius:50%;background:var(--hot);opacity:.85;animation:float 6s ease-in-out infinite}
+.s1{width:18px;height:18px;left:6%;top:12%}.s2{width:10px;height:10px;right:8%;top:40%;animation-delay:-2s;background:#06222e}.s3{width:26px;height:26px;left:14%;bottom:8%;animation-delay:-4s;opacity:.35}
+.chip{position:absolute;z-index:2;background:#fff;color:#06222e;font:700 14px "Space Grotesk",sans-serif;padding:8px 14px;border-radius:999px;box-shadow:0 12px 30px #06222e33;border:2px solid var(--hot);animation:float 5s ease-in-out infinite;white-space:nowrap}
+.c1{left:-4%;top:18%}.c2{right:-6%;top:50%;animation-delay:-1.7s}.c3{left:2%;bottom:12%;animation-delay:-3.4s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.shine{position:relative;overflow:hidden}
+.shine::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff70 50%,transparent 70%);transform:translateX(-120%);animation:shine 3.2s 1s infinite}
+@keyframes shine{40%,100%{transform:translateX(120%)}}
+/* section compétences mise en avant */
+.band.spot{background:radial-gradient(120% 80% at 100% 0%,#ff2e7e40,transparent 60%),radial-gradient(90% 70% at 0% 100%,#ff2e7e26,transparent 60%),var(--deep);position:relative}
+.band.spot::before{content:"";position:absolute;inset:0;border-top:4px solid var(--hot);pointer-events:none}
+.spoth{display:flex;gap:clamp(14px,2.5vw,28px);align-items:center;font-size:clamp(30px,4.4vw,52px)}
+.big7{flex:none;font:700 clamp(96px,14vw,170px)/.8 "Space Grotesk",sans-serif;color:var(--hot);text-shadow:0 0 40px #ff2e7e88;animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{50%{text-shadow:0 0 70px #ff2e7ecc}}
+.spot .key{color:#ff5c9c}
+@media(prefers-reduced-motion:reduce){.badge .live,.spark,.chip,.shine::after,.big7{animation:none}.key{animation:none;background-size:100% 3px}}
+@media(max-width:600px){.badge{display:flex;flex-direction:column;width:100%}.badge.on-dark{display:inline-flex;flex-direction:row;width:auto}.badge .bt{padding:12px 16px}.chip{font-size:12.5px;padding:6px 11px}.c1{left:0}.c2{right:0}}
+.stat{display:flex;gap:16px;align-items:center;margin-top:22px;padding:16px 20px;border-radius:18px;background:#ff2e7e1f;border:2px solid #ff2e7e66;max-width:560px}
+.stat .sn{flex:none;font:700 clamp(30px,4vw,42px)/1 "Space Grotesk",sans-serif;color:var(--hot);white-space:nowrap}
+.stat span+span{font-weight:600;line-height:1.4}
+@media(max-width:600px){.stat{flex-direction:column;align-items:flex-start;gap:6px}}
+.partner{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mute);margin:0 0 14px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 70%,transparent)}
+.partner b{color:var(--ink)}
+.partner::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--hot)}
+.hero .wrap>div:first-child{display:flex;flex-direction:column;align-items:flex-start}
+[hidden]{display:none!important}
+/* tableau de bord */
+.dash{position:fixed;inset:0;z-index:100;background:#06222ef2;backdrop-filter:blur(8px);color:#dff1f7;overflow-y:auto;display:none;padding:max(4vw,16px)}
+.dash.open{display:block}
+.dash .in2{max-width:980px;margin:0 auto;display:grid;gap:18px}
+.dash .hd{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.dash .x{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff1f;color:#fff;font-size:22px;cursor:pointer}
+.dash .lock{background:#0b2d3c;border-radius:20px;padding:24px;display:grid;gap:12px;max-width:420px}
+.dash input{font:600 20px Inter,sans-serif;min-height:54px;border-radius:12px;border:2px solid #1d4a5c;background:#06222e;color:#fff;padding:0 16px;letter-spacing:.2em}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:#0b2d3c;border-radius:16px;padding:16px}
+.kpi b{display:block;font:700 clamp(26px,3.6vw,38px)/1.1 "Space Grotesk",sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.kpi span{font-size:14px;color:#9cc3d1}
+.kpi.h b{color:#ff5c9c}
+.dbox{background:#0b2d3c;border-radius:16px;padding:18px;display:grid;gap:10px}
+.dbox h3{font-size:18px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:140px;padding-top:10px}
+.bars i{flex:1;background:#ff2e7e;border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.bars i.z{background:#1d4a5c}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:#9cc3d1}
+.row{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px}
+.row .tr2{height:10px;background:#06222e;border-radius:99px;overflow:hidden}.row .tr2 i{display:block;height:100%;background:#ff2e7e;border-radius:99px}
+.row em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.two2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.rec{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+.rec li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #ffffff14;padding-bottom:6px}
+.rec time{color:#9cc3d1;white-space:nowrap}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two2{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.9-.9-2.8-2.4-.2-.4.2-.4.6-1.2.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+  <symbol id="man" viewBox="0 0 100 100"><circle cx="50" cy="38" r="17" fill="#fff"/><path d="M14 100c2-22 17-34 36-34s34 12 36 34z" fill="#fff"/><path d="M44 66l6 6 6-6 3 2-6 22h-6l-6-22z" fill="#06222e"/><path d="M50 72l-3 5 3 13 3-13z" fill="#ff2e7e"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
+</svg>
+
+<header class="top" id="top" aria-label="Navigation">
+  <div class="prog" id="prog"></div>
+  <nav class="links" id="links">
+    <a href="#accueil">Accueil</a>
+    <a href="#message">En 30 secondes</a>
+    <a href="#points">Points clés</a>
+    <a href="#competences">Après la formation</a>
+    <a href="#livrables">Ce que vous recevez</a>
+    <a href="#formateur">Le formateur</a>
+    <a href="#action">Passer à l'action</a>
+  </nav>
+</header>
+
+<!-- 1. ACCUEIL -->
+<section class="band hero" id="accueil">
+  <div class="wrap">
+    <div>
+      <p class="partner">En partenariat avec le cabinet <b>Expertise Sahel</b></p>
+      <div class="badge"><span class="bk"><span class="live" aria-hidden="true"></span>Webinaire</span><span class="bt"><span>Consultant-formateur <i>/</i> Ingénierie de la formation</span></span></div>
+      <h1>Vous avez manqué le webinaire ? Voici l'essentiel.</h1>
+      <p class="lead">En quelques minutes, retrouvez le message principal, les points clés et ce que vous saurez faire après la formation : <span class="key">concevoir un module de formation à l'aide de l'intelligence artificielle, en quelques minutes plutôt qu'en plusieurs semaines</span>.</p>
+      <div class="who">
+        <div class="man" aria-hidden="true"><svg><use href="#man"/></svg></div>
+        <p><b>Monsieur KANTAGBA</b>Expert en intelligence artificielle et solutions digitales</p>
+        <a class="waico wa" href="#" target="_blank" rel="noopener" aria-label="Écrire à Monsieur KANTAGBA sur WhatsApp"><svg width="24" height="24"><use href="#wa"/></svg></a>
+      </div>
+      <div class="btns">
+        <a class="btn p shine" href="#message">Commencer
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn v" href="https://drive.google.com/drive/folders/1bAlJgDhJcGpm7bXGAgHwvVD4hHKj6qMw" target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#play"/></svg>Revoir le webinaire en vidéo</a>
+      </div>
+    </div>
+    <div class="phwrap"><span class="spark s1" aria-hidden="true"></span><span class="spark s2" aria-hidden="true"></span><span class="spark s3" aria-hidden="true"></span><span class="chip c1" aria-hidden="true">Objectifs ✓</span><span class="chip c2" aria-hidden="true">Évaluation ✓</span><span class="chip c3" aria-hidden="true">PowerPoint ✓</span>
+    <div class="phone" role="img" aria-label="Illustration : un cabinet vous appelle le soir pour une formation le lendemain">
+      <div class="screen">
+        <div class="clock">19:42<small>jeudi</small></div>
+        <div class="notif ring"><strong>Appel manqué · Cabinet RH Conseil</strong>« Pouvez-vous animer une formation prise de parole en public ? »</div>
+        <div class="notif"><strong>Message</strong>« C'est pour demain, 8 h 30. 15 participants. Vous confirmez ? »</div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- 2. LE MESSAGE EN 30 SECONDES -->
+<section class="band dark" id="message">
+  <div class="wrap">
+    <div class="rv">
+      <span class="tag">Le message en 30 secondes</span>
+      <h2>Même module. Pas le même professionnel.</h2>
+      <p class="lead">Un cabinet vous demande ce soir une formation complète pour demain matin. Deux réponses sont possibles. Touchez chaque carte pour voir la différence.</p>
+    </div>
+    <div class="flips rv">
+      <button class="flip no" aria-pressed="false">
+        <div class="face f"><h3>Sans l'intelligence artificielle</h3><div><div class="time">2 à 3 semaines</div><p style="margin-top:8px">pour concevoir un module sérieux, à la main.</p></div><span class="hint">Touchez pour retourner ↻</span></div>
+        <div class="face b"><h3>« Désolé, je ne peux pas. »</h3><ul><li>Un module ne se conçoit pas en une nuit</li><li>Vous refusez la mission</li><li>Le client se tourne vers quelqu'un d'autre</li></ul><span class="hint">Touchez pour revenir ↻</span></div>
+      </button>
+      <button class="flip yes" aria-pressed="false">
+        <div class="face f"><h3>Avec l'intelligence artificielle</h3><div><div class="time">Quelques minutes</div><p style="margin-top:8px">pour un module complet, vérifié par vous.</p></div><span class="hint">Touchez pour retourner ↻</span></div>
+        <div class="face b"><h3>« C'est d'accord. »</h3><ul><li>Vous concevez le module dans la soirée</li><li>Complet, rapide, précis, performant</li><li>Vous avez même le fichier PowerPoint directement, grâce à l'intelligence artificielle</li><li>Vous arrivez prêt le lendemain matin</li></ul><span class="hint">Touchez pour revenir ↻</span></div>
+      </button>
+    </div>
+    <p class="quote rv">La question n'est plus « faut-il utiliser l'IA ? », mais « avec quelle méthode l'utiliser pour rester crédible, professionnel et compétitif ? »</p>
+  </div>
+</section>
+
+<!-- 3. LES POINTS CLÉS -->
+<section class="band" id="points">
+  <div class="wrap">
+    <div class="rv">
+      <span class="tag">Les points clés</span>
+      <h2>Cinq idées à retenir du webinaire.</h2>
+      <p class="lead">Touchez un point pour le déplier.</p>
+    </div>
+    <div class="acc rv" id="acc"></div>
+  </div>
+</section>
+
+<!-- 4. CE QUE VOUS SEREZ CAPABLE DE FAIRE -->
+<section class="band dark spot" id="competences">
+  <div class="wrap">
+    <div class="rv">
+      <div class="badge on-dark"><span class="bk"><span class="live" aria-hidden="true"></span>L'essentiel</span><span class="bt"><span>Après la formation</span></span></div>
+      <h2 class="spoth"><span class="big7">7</span><span>Ce que vous serez <span class="key">capable de faire</span>, à l'aide de l'intelligence artificielle.</span></h2>
+      <p class="lead">Sept compétences, du choix de l'outil jusqu'à l'analyse de vos propres formations. Touchez une marche pour la découvrir.</p>
+    </div>
+    <div class="stair rv" id="stair" role="tablist" aria-label="Compétences acquises après la formation"></div>
+    <div class="panel rv" id="panel" role="tabpanel" aria-live="polite"></div>
+    <div class="pnav rv"><button id="prev">← Précédente</button><span id="pos" class="qcount"></span><button id="next">Suivante →</button></div>
+  </div>
+</section>
+
+<!-- 5. CE QUE VOUS RECEVEZ -->
+<section class="band" id="livrables">
+  <div class="wrap">
+    <div class="rv">
+      <span class="tag">Ce que vous recevez</span>
+      <h2>À la fin de la formation, vous repartez avec tout le nécessaire.</h2>
+      <p class="lead">Cochez ce qui vous intéresse le plus : c'est votre liste personnelle, gardée sur cet appareil.</p>
+    </div>
+    <div class="lv rv" id="lv"></div>
+    <div class="meter rv"><span id="mtxt" class="nowrap">0 sur 6</span><div class="tr"><i id="mbar"></i></div></div>
+  </div>
+</section>
+
+<!-- 6. LE FORMATEUR -->
+<section class="band dark" id="formateur">
+  <div class="wrap trainer">
+    <div class="man rv" aria-hidden="true"><svg><use href="#man"/></svg></div>
+    <div class="rv">
+      <span class="tag">Le formateur des formateurs</span>
+      <h2>Monsieur KANTAGBA</h2>
+      <p class="lead">Expert en intelligence artificielle, solutions digitales, intégration des TIC dans vos entreprises.</p>
+      <div class="stat"><span class="sn">+ de 1000</span><span>personnes formées à l'intelligence artificielle et à l'intégration des TIC dans leur métier</span></div>
+      <p class="lead">Après la formation, l'accompagnement continue. Vous pouvez nous contacter à tout moment avec vos préoccupations : ce sera un plaisir de vous répondre.</p>
+      <div class="contact">
+        <a class="btn w wa" href="#" target="_blank" rel="noopener"><svg width="22" height="22" aria-hidden="true"><use href="#wa"/></svg>Écrire sur WhatsApp</a>
+        <a class="num-wa wa" href="#" target="_blank" rel="noopener">00226 77 95 98 48</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. PASSER À L'ACTION -->
+<section class="band pink" id="action">
+  <div class="wrap">
+    <div class="rv">
+      <span class="tag" style="color:#fff">Passer à l'action</span>
+      <h2>Où en êtes-vous avec l'intelligence artificielle ?</h2>
+    </div>
+    <div class="quiz rv" id="quiz"></div>
+
+    <div class="final rv">
+      <h2>Aujourd'hui, soyez un formateur augmenté par l'intelligence artificielle.</h2>
+      <div class="ctas">
+        <a class="btn v" href="https://drive.google.com/drive/folders/1bAlJgDhJcGpm7bXGAgHwvVD4hHKj6qMw" target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#play"/></svg>Revoir le webinaire en vidéo</a>
+        <a class="btn o" id="share" href="#" target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#wa"/></svg>Partager ce récapitulatif</a>
+        <a class="btn w" id="suivi" href="#" target="_blank" rel="noopener"><svg width="22" height="22" aria-hidden="true"><use href="#wa"/></svg>Je veux un suivi</a>
+      </div>
+
+      <p class="prq">Inscription et questions : nous recevons vos préoccupations par WhatsApp au <a class="wa nowrap" href="#" target="_blank" rel="noopener">00226 77 95 98 48</a></p>
+    </div>
+  </div>
+</section>
+
+<div class="dash" id="dash" role="dialog" aria-modal="true" aria-label="Tableau de bord">
+  <div class="in2">
+    <div class="hd"><h2 style="font-size:clamp(24px,3vw,34px)">Tableau de bord</h2><button class="x" id="dClose" aria-label="Fermer">×</button></div>
+    <form class="lock" id="dLock"><label for="dCode" style="font-weight:600">Code d'accès</label><input id="dCode" type="password" inputmode="numeric" autocomplete="off"><button class="btn p" type="submit">Ouvrir</button><p id="dMsg" style="color:#ff8fb8;min-height:22px;font-weight:600"></p></form>
+    <div id="dBody" hidden></div>
+  </div>
+</div>
+<footer>Webinaire Consultant-formateur / Ingénierie de la formation · Concevoir des modules de formation à l'aide de l'intelligence artificielle · Monsieur KANTAGBA</footer>
+
+<script>
+{
+const WA='22677959848';
+const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const waMsg="Bonjour Monsieur KANTAGBA, j'ai lu le récapitulatif du webinaire sur la conception de modules de formation à l'aide de l'intelligence artificielle et j'ai une question.";
+document.querySelectorAll('.wa').forEach(a=>a.href=wa(waMsg));
+const shareTxt="Vous avez manqué le webinaire Consultant-formateur / Ingénierie de la formation (concevoir des modules de formation à l'aide de l'IA) ? Voici l'essentiel : "+location.href.split('#')[0];
+document.getElementById('share').href='https://wa.me/?text='+encodeURIComponent(shareTxt);
+
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* cartes avant / après */
+document.querySelectorAll('.flip').forEach(b=>b.addEventListener('click',()=>{const on=b.classList.toggle('on');b.setAttribute('aria-pressed',on)}));
+
+/* points clés */
+const points=[
+ ['L\'urgence est réelle','Ceux qui n\'utilisent pas encore l\'IA ne sont pas en retard de quelques mois : ils perdent un avantage concurrentiel chaque semaine.','<b>Exemple :</b> à 19 h 42, un cabinet vous demande une formation pour le lendemain, 8 h 30. Le professionnel équipé dit oui ; l\'autre laisse partir la mission.'],
+ ['L\'IA répond au niveau de la question qu\'on lui pose','Une demande vague donne un résultat plat et générique.','<b>Exemple :</b> « Fais-moi une formation sur la prise de parole en public » donne quatre lignes sans objectifs, sans public cible, sans durée, sans évaluation et sans guide.'],
+ ['Bien formuler sa demande change tout','Plus votre demande est précise, plus le résultat ressemble à un vrai module professionnel.','<b>Exemple :</b> on précise à l\'IA son rôle (ingénieur pédagogique), le public (des managers de 30 à 50 ans), les objectifs, les séquences et leur durée, et la façon d\'évaluer. La méthode complète est travaillée pendant la formation.'],
+ ['L\'IA produit, vous validez','Vous restez l\'expert : rien ne sort sans votre relecture.','<b>Exemple :</b> le contenu, les exercices et les études de cas sont produits à l\'aide de l\'IA, puis vérifiés et ajustés par vous. Sources, confidentialité et droits d\'auteur font partie de la méthode.'],
+ ['L\'IA ne vous remplace pas, elle vous propulse','Le choix de devenir un professionnel augmenté vous appartient, pas à l\'IA.','<b>Exemple :</b> la mise en forme qui prenait des heures sur PowerPoint se fait en quelques minutes avec Gamma, et vous gardez votre temps pour ce qui compte : votre expertise et vos participants.']
+];
+const acc=document.getElementById('acc');
+acc.innerHTML=points.map((p,i)=>`<div class="item${i===0?' open':''}"><button aria-expanded="${i===0}" aria-controls="pb${i}"><span class="num">${i+1}</span><h3>${p[0]}</h3><svg class="chev" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><div class="body" id="pb${i}"><div><div class="in"><p class="strong">${p[1]}</p><p class="ex">${p[2]}</p></div></div></div></div>`).join('');
+acc.addEventListener('click',e=>{const b=e.target.closest('.item>button');if(!b)return;const it=b.parentElement,o=it.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+
+/* compétences */
+const steps=[
+ ['Choisir l\'outil','Choisir l\'intelligence artificielle qui vous convient','Parmi ChatGPT, Claude et les autres outils, repérer celui qui correspond le mieux à votre domaine et à votre façon de travailler.',['Savoir ce que chaque outil fait bien','Choisir l\'outil adapté à votre domaine','Démarrer sans perdre de temps']],
+ ['Objectifs','Élaborer les objectifs de formation','Formuler, à l\'aide de l\'IA, un objectif général et des objectifs spécifiques qui restent pertinents face à des publics très divers : âges, niveaux, contextes professionnels.',['Un objectif général clair','Des objectifs spécifiques mesurables','Des objectifs adaptés à chaque public']],
+ ['Contenu','Concevoir le contenu du module','Plan détaillé, apports théoriques, exercices et études de cas, produits à l\'aide de l\'IA puis vérifiés et ajustés par vous. Jamais publiés tels quels.',['Un plan détaillé séquence par séquence','Des exercices et des études de cas prêts à l\'emploi','La demande à l\'IA qui produit tout cela']],
+ ['Évaluation','Concevoir les outils d\'évaluation','Créer, à l\'aide de l\'IA, des évaluations qui vérifient réellement l\'atteinte des objectifs, et un dispositif pour suivre la formation du début à la fin.',['Des grilles et outils d\'évaluation alignés sur vos objectifs','Un dispositif de suivi de la formation','Des preuves de résultats à montrer à vos clients']],
+ ['Guide','Rédiger le guide du formateur','Produire, à l\'aide de l\'IA, un guide prêt à suivre séquence par séquence, pour vous ou pour tout autre formateur qui animera le module.',['Un guide clair, séquence par séquence','Les consignes, durées et supports de chaque activité','Un module transmissible à d\'autres formateurs']],
+ ['Présentation','Réaliser une présentation professionnelle','Transformer, à l\'aide de l\'IA et d\'outils comme Gamma, votre module validé en présentation imagée de type PowerPoint, en quelques minutes au lieu de plusieurs heures.',['Un support prêt à présenter','Des exports en PowerPoint, PDF ou page web','Des heures de mise en page économisées']],
+ ['Auto-évaluation','Analyser et améliorer vos propres formations','Faire analyser par l\'IA les formations que vous avez déjà conçues : repérer les erreurs et les points faibles, puis les améliorer, en gardant une éthique claire.',['Un diagnostic de vos supports existants','Les erreurs et points faibles repérés','Des pistes concrètes pour les améliorer']]
+];
+let cur=0;
+const stair=document.getElementById('stair'),panel=document.getElementById('panel');
+stair.innerHTML=steps.map((s,i)=>`<button class="st" role="tab" id="st${i}" aria-selected="false" aria-label="Étape ${i+1} : ${s[0]}" style="min-height:${70+i*22}px"><span>${i+1}</span><b>${s[0]}</b></button>`).join('');
+function showStep(i){cur=Math.max(0,Math.min(steps.length-1,i));const s=steps[cur];
+ stair.querySelectorAll('.st').forEach((b,j)=>b.setAttribute('aria-selected',j===cur));
+ panel.innerHTML=`<div class="card"><span class="tag">Compétence ${cur+1} · ${s[0]}</span><h3>${s[1]}</h3><p style="margin-top:10px">${s[2]}</p><span class="ia">À l'aide de l'intelligence artificielle</span></div><div class="card"><h3>Ce que vous en retirez</h3><ul class="gets">${s[3].map(g=>`<li>${g}</li>`).join('')}</ul></div>`;
+ document.getElementById('pos').textContent=`${cur+1} / ${steps.length}`;
+ document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===steps.length-1;}
+stair.addEventListener('click',e=>{const b=e.target.closest('.st');if(b)showStep([...stair.children].indexOf(b))});
+stair.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){showStep(cur+1);stair.children[cur].focus()}else if(e.key==='ArrowLeft'){showStep(cur-1);stair.children[cur].focus()}});
+document.getElementById('prev').onclick=()=>showStep(cur-1);
+document.getElementById('next').onclick=()=>showStep(cur+1);
+showStep(0);
+
+/* livrables */
+const lv=[
+ ['Comment concevoir un prompt efficace','la bonne façon de formuler votre demande à l\'IA, réutilisable sur tous vos sujets'],
+ ['Comment concevoir un module de formation','objectifs, contenu, exercices et études de cas'],
+ ['Comment concevoir des outils d\'évaluation','grilles alignées sur vos objectifs et dispositif de suivi'],
+ ['Comment concevoir le guide du formateur','prêt à suivre, séquence par séquence'],
+ ['Comment réaliser une présentation professionnelle','de type PowerPoint, avec Gamma, en quelques minutes'],
+ ['Un accompagnement après la formation','vous aurez toujours un suivi pour vos questions et vos ajustements dans la durée (WhatsApp : <a class="wa nowrap" href="#" target="_blank" rel="noopener">00226 77 95 98 48</a>)']
+];
+const saved=store.get('recap-lv',[]);
+const lvEl=document.getElementById('lv');
+lvEl.innerHTML=lv.map((l,i)=>`<label class="chk${i===lv.length-1?' full':''}"><input type="checkbox" data-i="${i}"${saved.includes(i)?' checked':''}><span class="box"></span><span><b>${l[0]}</b><small>${l[1]}</small></span></label>`).join('');
+lvEl.querySelectorAll('.wa').forEach(a=>{a.href=wa(waMsg);a.addEventListener('click',e=>e.stopPropagation())});
+function meter(){const on=[...lvEl.querySelectorAll('input:checked')].map(c=>+c.dataset.i);store.set('recap-lv',on);
+ document.getElementById('mtxt').textContent=`${on.length} sur ${lv.length}`;document.getElementById('mbar').style.width=(on.length/lv.length*100)+'%';}
+lvEl.addEventListener('change',meter);meter();
+
+/* quiz */
+const qs=[
+ ['Avez-vous déjà utilisé un outil d\'IA ?',['Jamais ou presque','Quelquefois, par curiosité','Régulièrement, dans mon travail']],
+ ['Pour concevoir vos formations, utilisez-vous l\'IA ?',['Jamais ou presque','Quelquefois, pour trouver des idées','Régulièrement, pour produire mes contenus']],
+ ['Quand vous demandez quelque chose à l\'IA, vous précisez…',['Seulement le sujet','Le sujet et le public','Le public, les objectifs, la durée et le format']]
+];
+const res=[
+ ['Vous découvrez l\'intelligence artificielle','Bonne nouvelle : vous partez sans mauvaises habitudes. Revoyez d\'abord la démonstration du webinaire en vidéo. La formation vous guidera ensuite pas à pas, du choix de l\'outil jusqu\'au module terminé.'],
+ ['Vous explorez déjà','Vous avez le bon réflexe, il vous manque la méthode. La formation vous apprend à transformer une demande vague en commande précise, et à produire un module complet avec son guide et ses évaluations.'],
+ ['Vous êtes prêt à accélérer','Vous utilisez déjà l\'IA : il est temps de structurer et de professionnaliser votre pratique. La formation vous apporte la méthode complète, les évaluations alignées, l\'analyse de vos anciens supports et la mise en forme avec Gamma.']
+];
+const quiz=document.getElementById('quiz');let qi=0,score=0;
+function renderQ(){
+ if(qi>=qs.length){const r=res[score<=2?0:score<=4?1:2];track('quiz',r[0]);
+  quiz.innerHTML=`<div class="res"><span class="qcount" style="color:#3d5c69">Votre profil</span><div class="lvl">${r[0]}</div><p>${r[1]}</p><a class="btn w" id="qwa" href="#" target="_blank" rel="noopener"><svg width="22" height="22" aria-hidden="true"><use href="#wa"/></svg>En parler sur WhatsApp</a><button class="again" id="again">Refaire le quiz</button></div>`;
+  document.getElementById('qwa').href=wa(`Bonjour Monsieur KANTAGBA, j'ai fait le quiz du récapitulatif du webinaire. Mon profil : « ${r[0]} ». J'aimerais échanger avec vous.`);
+  document.getElementById('again').onclick=()=>{qi=0;score=0;renderQ()};return;}
+ const q=qs[qi];
+ quiz.innerHTML=`<div class="dots">${qs.map((_,j)=>`<i class="${j<=qi?'on':''}"></i>`).join('')}</div><span class="qcount" style="color:#ffe3ee">Question ${qi+1} sur ${qs.length}</span><h3 style="font-size:clamp(21px,2.4vw,26px)">${q[0]}</h3><div class="opts">${q[1].map((o,j)=>`<button class="opt" data-s="${j}">${o}</button>`).join('')}</div>`;
+}
+quiz.addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o)return;score+=+o.dataset.s;qi++;renderQ();quiz.querySelector('button,a')?.focus({preventScroll:true})});
+renderQ();
+
+/* bouton suivi */
+document.getElementById('suivi').href=wa("Bonjour Monsieur KANTAGBA, j'ai lu le récapitulatif du webinaire. Je veux un suivi après la formation.");
+
+/* mesure d'audience anonyme */
+const SB='https://vbruosulizonagtzkrip.supabase.co/rest/v1/rpc/',SK='sb_publishable_RQc9-Hict_-GM1SRV9hDAg_LOdhCEjk';
+const rpc=(fn,body,keep)=>fetch(SB+fn,{method:'POST',keepalive:!!keep,headers:{'apikey':SK,'Content-Type':'application/json'},body:JSON.stringify(body)});
+let vid=store.get('recap-vid',null);if(!vid){vid=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));store.set('recap-vid',vid)}
+const ua=navigator.userAgent,dev=/iPad|Tablet/i.test(ua)||(/Android/i.test(ua)&&!/Mobile/i.test(ua))?'tablette':/Mobi|Android|iPhone/i.test(ua)?'mobile':'ordinateur';
+const isDash=new URLSearchParams(location.search).has('nostat');
+function track(type,detail,duree,keep){if(isDash)return;try{rpc('webinaire_log',{p_visiteur:vid,p_type:type,p_detail:detail||null,p_duree:duree??null,p_appareil:dev},keep).catch(()=>{})}catch(e){}}
+track('visite',document.referrer?new URL(document.referrer).hostname:null);
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.href||'';
+ if(a.id==='suivi')track('suivi');else if(a.id==='share')track('partage');else if(h.includes('drive.google'))track('video');else if(h.includes('wa.me/'+WA))track('whatsapp',a.id==='qwa'?'quiz':null);},true);
+let t0=Date.now(),acc2=0;
+function flush(){if(document.visibilityState==='hidden'||!t0){}const now=Date.now();if(t0){acc2+=now-t0;t0=0}const sec=Math.round(acc2/1000);if(sec>=3){track('duree',null,Math.min(sec,86400),true);acc2=0}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush();else t0=Date.now()});
+window.addEventListener('pagehide',flush);
+
+/* tableau de bord caché : 5 touches rapides sur la pastille du formateur */
+const dash=document.getElementById('dash'),dLock=document.getElementById('dLock'),dCode=document.getElementById('dCode'),dMsg=document.getElementById('dMsg'),dBody=document.getElementById('dBody');
+let taps=[];
+document.querySelectorAll('.man').forEach(m=>m.addEventListener('click',()=>{const n=Date.now();taps=taps.filter(t=>n-t<2500);taps.push(n);if(taps.length>=5){taps=[];openDash()}}));
+function openDash(){dash.classList.add('open');document.body.style.overflow='hidden';dLock.hidden=false;dBody.hidden=true;dCode.value='';dMsg.textContent='';setTimeout(()=>dCode.focus(),50)}
+document.getElementById('dClose').onclick=()=>{dash.classList.remove('open');document.body.style.overflow='';dBody.innerHTML=''};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lbl={suivi:'« Je veux un suivi »',whatsapp:'Contacts WhatsApp',video:'Vidéo du webinaire',partage:'Partages',quiz:'Quiz terminés',visite:'Visite'};
+const fmtT=s=>s>=3600?Math.floor(s/3600)+' h '+String(Math.round(s%3600/60)).padStart(2,'0'):s>=60?Math.floor(s/60)+' min '+String(s%60).padStart(2,'0')+' s':s+' s';
+dLock.addEventListener('submit',async e=>{e.preventDefault();dMsg.textContent='Vérification…';
+ try{const r=await rpc('webinaire_stats',{p_code:dCode.value});const d=await r.json();
+  if(!r.ok||d.erreur){dMsg.textContent=d&&d.erreur==='trop_de_tentatives'?'Trop d\'essais. Réessayez dans 15 minutes.':'Code incorrect.';return}
+  dLock.hidden=true;dBody.hidden=false;renderDash(d);}catch(x){dMsg.textContent='Connexion impossible. Vérifiez votre réseau.'}});
+function rows(obj,keys){const tot=Math.max(1,...Object.values(obj||{}).map(Number));const ks=keys||Object.keys(obj||{});if(!ks.length)return '<p style="color:#9cc3d1">Pas encore de données.</p>';
+ return ks.map(k=>{const v=+(obj||{})[k]||0;return `<div class="row"><span>${esc(lbl[k]||k)}</span><span class="tr2"><i style="width:${v/tot*100}%"></i></span><em>${v}</em></div>`}).join('')}
+function renderDash(d){const c=d.clics||{},pj=d.par_jour||[],mx=Math.max(1,...pj.map(x=>x.visites));
+ dBody.innerHTML=`<div style="display:grid;gap:16px">
+ <div class="kpis"><div class="kpi"><b>${+d.visites||0}</b><span>visites</span></div><div class="kpi"><b>${+d.visiteurs||0}</b><span>visiteurs différents</span></div><div class="kpi h"><b>${(+c.suivi||0)+(+c.whatsapp||0)}</b><span>demandes WhatsApp (suivi + contact)</span></div><div class="kpi"><b>${fmtT(+d.temps_moyen_s||0)}</b><span>temps moyen par visiteur</span></div></div>
+ <div class="dbox"><h3>Visites sur 30 jours</h3><div class="bars">${pj.map(x=>`<i class="${x.visites?'':'z'}" style="height:${x.visites/mx*100}%" title="${esc(x.jour)} : ${x.visites} visite(s), ${x.suivis} demande(s)"></i>`).join('')}</div><div class="axis"><span>${esc(pj[0]?.jour||'')}</span><span>aujourd'hui</span></div></div>
+ <div class="two2"><div class="dbox"><h3>Clics</h3>${rows(c,['suivi','whatsapp','video','partage','quiz'])}</div><div class="dbox"><h3>Profils au quiz</h3>${rows(d.quiz)}</div></div>
+ <div class="two2"><div class="dbox"><h3>Appareils</h3>${rows(d.appareils)}<p style="color:#9cc3d1;font-size:14px">7 derniers jours : ${+d.visiteurs_7j||0} visiteurs · temps total cumulé : ${fmtT(+d.temps_total_s||0)}</p></div>
+ <div class="dbox"><h3>Dernières actions</h3><ul class="rec">${(d.recents||[]).map(x=>`<li><span>${esc(lbl[x.type]||x.type)}${x.detail?' · '+esc(x.detail):''} <small style="color:#9cc3d1">(${esc(x.appareil||'')})</small></span><time>${esc(new Date(x.cree_le).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))}</time></li>`).join('')||'<li>Pas encore d\'activité.</li>'}</ul></div></div>
+ <p style="color:#9cc3d1;font-size:14px">Les visiteurs sont anonymes : les noms et numéros arrivent sur votre WhatsApp quand quelqu'un clique sur « Je veux un suivi » ou vous écrit.</p></div>`;}
+
+/* navigation, progression, apparitions */
+const top=document.getElementById('top'),prog=document.getElementById('prog'),links=[...document.querySelectorAll('#links a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+function onScroll(){const h=document.documentElement,max=h.scrollHeight-h.clientHeight;prog.style.width=(max>0?h.scrollTop/max*100:0)+'%';
+ top.classList.toggle('show',h.scrollTop>window.innerHeight*0.5);
+ let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<window.innerHeight*0.4)k=i});
+ links.forEach((a,i)=>{const c=i===k;if(c!==a.classList.contains('cur')){a.classList.toggle('cur',c);if(c){const n=a.parentElement;n.scrollTo({left:a.offsetLeft-(n.clientWidth-a.offsetWidth)/2,behavior:'smooth'})}}});}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in-view');io.unobserve(en.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
