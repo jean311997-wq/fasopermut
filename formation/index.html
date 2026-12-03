@@ -58,6 +58,22 @@ h2{font-size:clamp(23px,2.6vw,28px);margin:6px 0 6px}
 .copy{flex:none;border:0;border-radius:10px;background:var(--deep);color:var(--ice);font:600 14px Inter,sans-serif;padding:0 14px;min-height:44px;cursor:pointer}
 :root[data-theme=dark] .copy{background:#dff1f7;color:#06222e}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .copy{background:#dff1f7;color:#06222e}}
+.dash{position:fixed;inset:0;z-index:100;background:#06222ef5;color:#dff1f7;overflow-y:auto;display:none;padding:max(4vw,16px)}
+.dash.open{display:block}
+.dash .in2{max-width:900px;margin:0 auto;display:grid;gap:16px}
+.dash .hd{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.dash .hd h2{font-size:24px;margin:0}
+.dash .x{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff1f;color:#fff;font-size:22px;cursor:pointer}
+.dash form{background:#0b2d3c;border-radius:20px;padding:22px;display:grid;gap:12px;max-width:420px}
+.dash input{font:600 20px Inter,sans-serif;min-height:54px;border-radius:12px;border:2px solid #1d4a5c;background:#06222e;color:#fff;padding:0 16px;letter-spacing:.2em}
+.dash button.go{min-height:50px;border:0;border-radius:12px;background:var(--hot);color:#fff;font:700 17px Inter,sans-serif;cursor:pointer}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:#0b2d3c;border-radius:16px;padding:16px}.kpi b{display:block;font:700 34px "Space Grotesk",sans-serif;color:#fff}.kpi span{color:#9cc3d1;font-size:14px}
+.kpi.h b{color:var(--hot)}
+.dbox{background:#0b2d3c;border-radius:16px;padding:16px}.dbox h3{margin:0 0 10px;font:700 17px "Space Grotesk",sans-serif}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 40% 3em;gap:10px;align-items:center;font-size:15px;padding:4px 0}.row i{display:block;height:10px;border-radius:6px;background:var(--hot)}.row em{font-style:normal;text-align:right;font-weight:700}
+.rec{list-style:none;margin:0;padding:0;font-size:14px}.rec li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #dff1f71a}.rec time{color:#9cc3d1;white-space:nowrap}
+.dmsg{color:#ffb3cd;min-height:1.4em;font-size:15px}
 footer{text-align:center;color:var(--mute);font-size:13px;margin-top:26px}
 @media(min-width:880px){
   .hero{display:grid;grid-template-columns:170px minmax(0,1fr);gap:34px;text-align:left;align-items:center;padding:38px 42px}
@@ -116,6 +132,14 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:26px}
   <footer>Monsieur KANTAGBA · Formation à l'aide de l'intelligence artificielle</footer>
 </main>
 
+<div class="dash" id="dash" role="dialog" aria-modal="true" aria-label="Tableau de bord">
+  <div class="in2">
+    <div class="hd"><h2>Tableau de bord de la formation</h2><button class="x" id="dClose" type="button" aria-label="Fermer">×</button></div>
+    <form id="dLock"><label for="dCode">Code d'accès</label><input id="dCode" type="password" inputmode="numeric" autocomplete="off"><button class="go" type="submit">Ouvrir</button><p class="dmsg" id="dMsg" aria-live="polite"></p></form>
+    <div id="dBody" hidden></div>
+  </div>
+</div>
+
 <script>
 {
   const msg = "Bonjour Monsieur KANTAGBA, j'ai suivi la formation sur l'intelligence artificielle et je souhaite un suivi.";
@@ -129,6 +153,44 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:26px}
     catch (e) { const r = document.createRange(); r.selectNodeContents(document.getElementById('vlink')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Sélectionné'; }
     setTimeout(() => { b.textContent = 'Copier'; }, 2000);
   });
+
+  /* mesure d'audience anonyme */
+  const SB='https://vbruosulizonagtzkrip.supabase.co/rest/v1/rpc/',SK='sb_publishable_RQc9-Hict_-GM1SRV9hDAg_LOdhCEjk';
+  const rpc=(fn,body,keep)=>fetch(SB+fn,{method:'POST',keepalive:!!keep,headers:{'apikey':SK,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  let vid=null;try{vid=localStorage.getItem('formation-vid')}catch(e){}
+  if(!vid){vid=crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);try{localStorage.setItem('formation-vid',vid)}catch(e){}}
+  const ua=navigator.userAgent,dev=/iPad|Tablet/i.test(ua)||(/Android/i.test(ua)&&!/Mobile/i.test(ua))?'tablette':/Mobi|Android|iPhone/i.test(ua)?'mobile':'ordinateur';
+  const off=new URLSearchParams(location.search).has('nostat');
+  const track=(type,detail,duree,keep)=>{if(off)return;try{rpc('formation_log',{p_visiteur:vid,p_type:type,p_detail:detail||null,p_duree:duree??null,p_appareil:dev},keep).catch(()=>{})}catch(e){}};
+  let ref=null;try{ref=document.referrer?new URL(document.referrer).hostname:null}catch(e){}
+  track('visite',ref);
+  document.addEventListener('click',e=>{const a=e.target.closest('a,#copy');if(!a)return;const h=a.href||'';
+    if(a.id==='copy')track('copie');else if(h.includes('drive.google'))track('video');else if(h.includes('wa.me/'))track('whatsapp');},true);
+  let t0=Date.now(),acc=0;
+  const flush=()=>{if(t0){acc+=Date.now()-t0;t0=0}const sec=Math.round(acc/1000);if(sec>=3){track('duree',null,Math.min(sec,86400),true);acc=0}};
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush();else t0=Date.now()});
+  window.addEventListener('pagehide',flush);
+
+  /* tableau de bord caché : 5 touches rapides sur la silhouette */
+  const dash=document.getElementById('dash'),dLock=document.getElementById('dLock'),dCode=document.getElementById('dCode'),dMsg=document.getElementById('dMsg'),dBody=document.getElementById('dBody');
+  let taps=[];
+  document.querySelector('.man').addEventListener('click',()=>{const n=Date.now();taps=taps.filter(t=>n-t<2500);taps.push(n);if(taps.length>=5){taps=[];dash.classList.add('open');document.body.style.overflow='hidden';dLock.hidden=false;dBody.hidden=true;dCode.value='';dMsg.textContent='';setTimeout(()=>dCode.focus(),50)}});
+  document.getElementById('dClose').onclick=()=>{dash.classList.remove('open');document.body.style.overflow='';dBody.innerHTML=''};
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const lbl={visite:'Visite',whatsapp:'Clics WhatsApp',video:'Clics « Regarder la formation »',copie:'Lien vidéo copié'};
+  const fmtT=x=>x>=60?Math.floor(x/60)+' min '+String(x%60).padStart(2,'0')+' s':x+' s';
+  const rows=(o,ks)=>{o=o||{};ks=ks||Object.keys(o);if(!ks.length)return '<p style="color:#9cc3d1">Pas encore de données.</p>';const t=Math.max(1,...ks.map(k=>+o[k]||0));return ks.map(k=>{const v=+o[k]||0;return `<div class="row"><span>${esc(lbl[k]||k)}</span><i style="width:${v/t*100}%"></i><em>${v}</em></div>`}).join('')};
+  dLock.addEventListener('submit',async e=>{e.preventDefault();dMsg.textContent='Vérification…';
+    try{const r=await rpc('formation_stats',{p_code:dCode.value});const d=await r.json();
+      if(!r.ok||d.erreur){dMsg.textContent=d&&d.erreur==='trop_de_tentatives'?"Trop d'essais. Réessayez dans 15 minutes.":'Code incorrect.';return}
+      dLock.hidden=true;dBody.hidden=false;const c=d.clics||{},u=d.visiteurs_clics||{};
+      dBody.innerHTML=`<div style="display:grid;gap:14px"><div class="kpis"><div class="kpi h"><b>${+d.visiteurs||0}</b><span>personnes ont ouvert la page</span></div><div class="kpi"><b>${+d.visites||0}</b><span>visites au total</span></div><div class="kpi"><b>${+u.video||0}</b><span>personnes ont cliqué sur la vidéo</span></div><div class="kpi"><b>${+u.whatsapp||0}</b><span>personnes ont cliqué sur WhatsApp</span></div></div>
+      <div class="dbox"><h3>Clics</h3>${rows(c,['video','whatsapp','copie'])}<p style="color:#9cc3d1;font-size:14px;margin-top:8px">Temps moyen passé sur la page : ${fmtT(+d.temps_moyen_s||0)}</p></div>
+      <div class="dbox"><h3>Personnes par jour (14 jours)</h3>${rows(Object.fromEntries((d.par_jour||[]).filter(x=>x.visiteurs).map(x=>[new Date(x.jour+'T12:00').toLocaleDateString('fr-FR',{day:'2-digit',month:'short'}),x.visiteurs])))}</div>
+      <div class="dbox"><h3>Appareils</h3>${rows(d.appareils)}</div>
+      <div class="dbox"><h3>Dernières actions</h3><ul class="rec">${(d.recents||[]).map(x=>`<li><span>${esc(lbl[x.type]||x.type)} <small style="color:#9cc3d1">(${esc(x.appareil||'')})</small></span><time>${esc(new Date(x.cree_le).toLocaleString('fr-FR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}))}</time></li>`).join('')||'<li>Aucune pour l\'instant.</li>'}</ul></div>
+      <p style="color:#9cc3d1;font-size:14px">Les visiteurs sont anonymes. Comptage actif depuis le 3 décembre 2026 vers 17 h ; les ouvertures précédentes ne sont pas comptées.</p></div>`;
+    }catch(x){dMsg.textContent='Connexion impossible. Vérifiez votre réseau.'}});
 }
 </script>
 </body>
