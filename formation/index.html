@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formation, Monsieur KANTAGBA</title>
+<meta name="description" content="Revoir la formation enregistrée et contacter Monsieur KANTAGBA sur WhatsApp pour un suivi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: simple, direct, vouvoiement ; très peu de texte pour ne perdre personne.
+   IDEA: la carte de visite du formateur, à garder dans son téléphone après la formation.
+   PICTURE: la silhouette du formateur en grand, puis deux gros boutons (WhatsApp, vidéo).
+   COLOUR and TYPE: glace #dff1f7, encre #06222e, rose #ff2e7e, vert WhatsApp ; Space Grotesk + Inter, comme le webinaire.
+   LAYOUT: une colonne de cartes sur téléphone ; sur ordinateur, formateur en haut puis deux cartes côte à côte. */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--card:light-dark(#ffffff,#0b2d3c);--mute:light-dark(#3d5c69,#9cc3d1);--soft:light-dark(#dff1f7,#06222e);--hot:#ff2e7e;--wa:#1fa855;--deep:#06222e;--ice:#dff1f7}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:700;line-height:1.06;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+.page{max-width:1100px;margin:0 auto;padding:clamp(22px,4vw,44px) max(4.5vw,16px) 40px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.mono{width:50px;height:50px;border-radius:14px;background:var(--deep);color:var(--ice);display:grid;place-items:center;font:700 26px "Space Grotesk",sans-serif;box-shadow:inset 0 0 0 2px var(--hot)}
+.brand span{font:700 17px "Space Grotesk",sans-serif;letter-spacing:.02em}
+.partner{font-size:13px;color:var(--mute);text-align:right;line-height:1.4}
+.ftitle{background:var(--hot);color:#fff;border-radius:24px;padding:20px 22px;margin-bottom:18px;text-align:center;box-shadow:0 14px 34px #ff2e7e44}
+.ftitle p{font-weight:600;font-size:15px;opacity:.92;margin-bottom:4px}
+.ftitle h2{font-size:clamp(24px,3.4vw,34px);margin:0}
+.card{background:var(--card);border-radius:24px;padding:24px 22px;box-shadow:0 16px 44px #06222e1a}
+.hero{text-align:center;padding:28px 22px}
+.man{width:118px;height:118px;margin:0 auto 14px;border-radius:50%;background:linear-gradient(160deg,#ff5c9c,var(--hot));overflow:hidden;box-shadow:0 0 0 6px #ff2e7e26;animation:pop .7s ease-out both}
+.man svg{width:100%;height:100%;display:block}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.man{animation:none}}
+.kick{font-weight:700;color:var(--hot);font-size:14px;margin-bottom:6px}
+h1{font-size:clamp(34px,6vw,52px);margin-bottom:14px}
+.stat{display:inline-block;background:var(--deep);color:var(--ice);border-radius:16px;padding:11px 16px;font-size:15.5px;line-height:1.4;margin-bottom:14px;max-width:100%}
+.stat b{color:var(--hot);font:700 21px "Space Grotesk",sans-serif}
+.bio{color:var(--mute);font-size:16px;max-width:54ch;margin:0 auto}
+.grid{display:grid;gap:18px;margin-top:18px}
+.label{font-weight:700;font-size:14px;color:var(--hot)}
+h2{font-size:clamp(23px,2.6vw,28px);margin:6px 0 6px}
+.s{color:var(--mute);font-size:15.5px;margin-bottom:16px}
+.btn{display:flex;align-items:center;justify-content:center;gap:12px;min-height:62px;padding:12px 20px;border-radius:999px;font-weight:700;font-size:18px;text-decoration:none;color:#fff;text-align:center;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.copy:focus-visible,.brand:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.btn svg{flex:none}
+.wa{background:var(--wa);box-shadow:0 12px 28px #1fa85555}
+.play{background:var(--hot);min-height:70px;font-size:20px;box-shadow:0 14px 34px #ff2e7e66}
+.num{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;font:700 22px "Space Grotesk",sans-serif;text-decoration:none;white-space:nowrap}
+.num svg{color:var(--wa)}
+.linkbox{display:flex;gap:8px;align-items:stretch;background:var(--soft);border-radius:14px;padding:6px 6px 6px 14px;margin-bottom:14px}
+.linkbox a{flex:1;font:500 14px/1.45 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;padding:7px 0;color:var(--ink)}
+.copy{flex:none;border:0;border-radius:10px;background:var(--deep);color:var(--ice);font:600 14px Inter,sans-serif;padding:0 14px;min-height:44px;cursor:pointer}
+:root[data-theme=dark] .copy{background:#dff1f7;color:#06222e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .copy{background:#dff1f7;color:#06222e}}
+footer{text-align:center;color:var(--mute);font-size:13px;margin-top:26px}
+@media(min-width:880px){
+  .hero{display:grid;grid-template-columns:170px minmax(0,1fr);gap:34px;text-align:left;align-items:center;padding:38px 42px}
+  .man{width:170px;height:170px;margin:0}
+  .bio{margin:0}
+  .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+  .grid .card{padding:30px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.9-.9-2.8-2.4-.2-.4.2-.4.6-1.2.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+  <symbol id="man" viewBox="0 0 100 100"><circle cx="50" cy="38" r="17" fill="#fff"/><path d="M14 100c2-22 17-34 36-34s34 12 36 34z" fill="#fff"/><path d="M44 66l6 6 6-6 3 2-6 22h-6l-6-22z" fill="#06222e"/><path d="M50 72l-3 5 3 13 3-13z" fill="#ff2e7e"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
+</svg>
+
+<main class="page">
+  <header class="head">
+    <div class="brand"><div class="mono" aria-hidden="true">K</div><span>KANTAGBA</span></div>
+    <p class="partner">En partenariat avec<br>le cabinet <b>Expertise Sahel</b></p>
+  </header>
+
+  <section class="ftitle" aria-label="Nom de la formation">
+    <p>Formation de Monsieur KANTAGBA</p>
+    <h2>Intégration des TIC et de l'intelligence artificielle</h2>
+  </section>
+
+  <section class="card hero" aria-labelledby="nom">
+    <div class="man" aria-hidden="true"><svg><use href="#man"/></svg></div>
+    <div>
+      <p class="kick">Consultant-formateur / Ingénieur de la formation</p>
+      <h1 id="nom">Monsieur KANTAGBA</h1>
+      <p class="stat">A formé <b>+ de 1000</b> personnes, dont des formateurs, à l'intelligence artificielle</p>
+      <p class="bio">Expert en intelligence artificielle et solutions digitales, intégration des TIC dans vos entreprises. Le formateur des formateurs.</p>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="suivi">
+      <p class="label">Pour un suivi</p>
+      <h2 id="suivi">Une question après la formation ?</h2>
+      <p class="s">Écrivez-moi sur WhatsApp, je vous réponds.</p>
+      <a class="btn wa" id="wabtn" href="https://wa.me/22677959848" target="_blank" rel="noopener"><svg width="28" height="28" aria-hidden="true"><use href="#wa"/></svg>Contacter sur WhatsApp</a>
+      <a class="num" id="wanum" href="https://wa.me/22677959848" target="_blank" rel="noopener"><svg width="22" height="22" aria-hidden="true"><use href="#wa"/></svg>00226 77 95 98 48</a>
+    </section>
+
+    <section class="card" aria-labelledby="video">
+      <p class="label">La formation enregistrée</p>
+      <h2 id="video">Revoir la vidéo de la formation</h2>
+      <p class="s">Lien de la vidéo :</p>
+      <div class="linkbox">
+        <a id="vlink" href="https://drive.google.com/drive/folders/1bAlJgDhJcGpm7bXGAgHwvVD4hHKj6qMw" target="_blank" rel="noopener">https://drive.google.com/drive/folders/1bAlJgDhJcGpm7bXGAgHwvVD4hHKj6qMw</a>
+        <button class="copy" id="copy" type="button">Copier</button>
+      </div>
+      <a class="btn play" href="https://drive.google.com/drive/folders/1bAlJgDhJcGpm7bXGAgHwvVD4hHKj6qMw" target="_blank" rel="noopener"><svg width="30" height="30" aria-hidden="true"><use href="#play"/></svg>Regarder la formation</a>
+    </section>
+  </div>
+
+  <footer>Monsieur KANTAGBA · Formation à l'aide de l'intelligence artificielle</footer>
+</main>
+
+<script>
+{
+  const msg = "Bonjour Monsieur KANTAGBA, j'ai suivi la formation sur l'intelligence artificielle et je souhaite un suivi.";
+  const url = "https://wa.me/22677959848?text=" + encodeURIComponent(msg);
+  document.getElementById('wabtn').href = url;
+  document.getElementById('wanum').href = url;
+  const b = document.getElementById('copy');
+  b.addEventListener('click', async () => {
+    const t = document.getElementById('vlink').textContent;
+    try { await navigator.clipboard.writeText(t); b.textContent = 'Copié ✓'; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents(document.getElementById('vlink')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Sélectionné'; }
+    setTimeout(() => { b.textContent = 'Copier'; }, 2000);
+  });
+}
+</script>
+</body>
+</html>
