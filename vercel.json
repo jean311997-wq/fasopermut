@@ -74,6 +74,17 @@
       ],
       "destination": "/webinaire/",
       "permanent": false
+    },
+    {
+      "source": "/:path((?!formation/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "formation-ia-kantagba.vercel.app"
+        }
+      ],
+      "destination": "/formation/",
+      "permanent": false
     }
   ]
 }
